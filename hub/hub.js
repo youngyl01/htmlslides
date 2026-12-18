@@ -63,8 +63,7 @@
     route();
   }
   function back(){
-    if(history.state?.hub)history.back();
-    else move(null,true);
+    move(null,true);
   }
   for(const t of topics)t.link.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
