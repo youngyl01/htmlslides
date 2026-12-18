@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf7f0">
+<meta name="referrer" content="no-referrer">
+<title>환자 설명 자료 | 바로서구병원</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" crossorigin href="assets/Freesentation-700.woff2" type="font/woff2">
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 8h4V4m8 0v4h4M8 20v-4H4m12 4v-4h4"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="pop" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12q0 2 2 2h12q2 0 2-2v-4m-8-2L21 3m-7 0h7v7"/></symbol>
+</svg>
+<main id="home">
+<header>
+  <img class="brand" src="assets/baro.png" alt="바로서구병원" width="460" height="110">
+  <button class="expand" type="button" aria-label="전체 화면" title="전체 화면"><svg><use href="#wide"/></svg><span>전체 화면</span></button>
+</header>
+<div class="intro">
+  <h1>환자 설명 자료<span>.</span></h1>
+  <div class="search" role="search">
+    <svg aria-hidden="true"><use href="#magnify"/></svg>
+    <input type="search" id="q" placeholder="부위 또는 치료명 검색" aria-label="부위 또는 치료명 검색" autocomplete="off" maxlength="50" enterkeyhint="search" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+</div>
+<div class="grid">
+  <section class="panel large spine" aria-labelledby="spine">
+    <div class="panel-head">
+      <div><span class="caption" lang="en">SPINE</span><h2 id="spine">허리</h2></div>
+      <img alt="" src="assets/spine.svg" width="228" height="220">
+    </div>
+    <nav aria-label="허리">
+      <a href="https://spine.camilo0205.workers.dev/" data-topic="spine" data-key="척추센터 목 경추 허리 디스크 요추 협착증 내시경 UBE 감압술 골절 척추질환"><span>척추 질환과 치료</span><svg><use href="#go"/></svg></a>
+      <a href="decks/injection.html" data-topic="injection" data-key="척추 신경 차단술 신경근 말린다 허리신경주사"><span>신경주사 <small>MBB · DRG</small></span><svg><use href="#go"/></svg></a>
+      <a href="decks/steroid.html" data-topic="steroid" data-key="척추 MBB 덱사 용량 누적량 0.3앰플"><span>허리 주사 속 스테로이드</span><svg><use href="#go"/></svg></a>
+    </nav>
+  </section>
+  <section class="panel large knee" aria-labelledby="knee">
+    <div class="panel-head">
+      <div><span class="caption" lang="en">KNEE</span><h2 id="knee">무릎</h2></div>
+      <img alt="" src="assets/knee.svg" width="228" height="220">
+    </div>
+    <nav aria-label="무릎">
+      <a href="https://baroseogu-knee-cartilage.pages.dev/" data-topic="cartilage" data-key="메가카티 카티스템 연골손상 연골 재생 수술"><span>무릎 연골재생술</span><svg><use href="#go"/></svg></a>
+      <a href="https://acl.camilo0205.workers.dev/" data-topic="acl" data-key="재건 수술 십자인대파열"><span>전방십자인대 재건술 <small>ACL</small></span><svg><use href="#go"/></svg></a>
+      <a href="decks/arthroplasty.html" data-topic="arthroplasty" data-key="TKA UKA 무릎인공관절 부분치환술 전치환술 관절염 수술"><span>인공관절 부분치환·전치환</span><svg><use href="#go"/></svg></a>
+      <a href="decks/svf.html" data-topic="svf" data-key="퇴행성 골관절염 자가지방 주사 관절염 지방유래"><span>자가지방 SVF 주사</span><svg><use href="#go"/></svg></a>
+    </nav>
+  </section>
+  <a class="panel single foot" data-topic="flatfoot" data-key="발 족부 발목 소아 평발 편평족 아치 깔창 어린이" href="https://htmlslides.camilo0205.workers.dev/">
+    <div><span class="caption" lang="en">FOOT</span><h2>평발</h2></div>
+    <img alt="" src="assets/foot.svg" width="228" height="200">
+    <span class="round"><svg><use href="#go"/></svg></span>
+  </a>
+  <a class="panel single growth" data-topic="growth" data-key="키 아이 성장판 골연령 뼈나이 사춘기 성장호르몬 백분위 성장도표 어린이 소아" href="https://black-mountain-9448.camilo0205.workers.dev/">
+    <div><span class="caption" lang="en">GROWTH</span><h2>성장클리닉</h2></div>
+    <img alt="" src="assets/growth.svg" width="228" height="200">
+    <span class="round"><svg><use href="#go"/></svg></span>
+  </a>
+</div>
+<div class="empty" hidden><p>일치하는 자료가 없습니다.</p><button id="reset">전체 자료 보기</button></div>
+<footer><span id="count" role="status" aria-live="polite">전체 9개</span><span lang="en">BARO SEOGU HOSPITAL</span></footer>
+</main>
+<div id="viewer" hidden>
+  <div class="toolbar">
+    <a href="./" id="return"><svg><use href="#tiles"/></svg>목록</a>
+    <strong id="current"></strong>
+    <div>
+      <a id="external" rel="noopener noreferrer" target="_blank" title="새 탭에서 열기" aria-label="새 탭에서 열기"><svg><use href="#pop"/></svg><span>새 탭</span></a>
+      <button class="expand" type="button" aria-label="전체 화면" title="전체 화면"><svg><use href="#wide"/></svg><span>전체 화면</span></button>
+    </div>
+  </div>
+  <div id="stage"></div>
+</div>
+</body>
+</html>

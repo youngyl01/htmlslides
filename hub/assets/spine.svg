@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 220" fill="none">
+<defs>
+ <linearGradient id="bone" x1="0" y1=".2" x2=".96" y2=".6"><stop stop-color="#faebc9"/><stop offset=".28" stop-color="#fffdf5"/><stop offset=".73" stop-color="#fffbec"/><stop offset="1" stop-color="#d4b178"/></linearGradient>
+ <linearGradient id="disc"><stop stop-color="#e5a528"/><stop offset=".4" stop-color="#ffd670"/><stop offset=".9" stop-color="#e3ac36"/></linearGradient>
+ <g id="level" stroke="#926d3c" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-8 14Q18 20 49 12L49 27Q31 33-7 28Z" fill="url(#disc)"/>
+  <path d="M-7 18Q18 24 46 17" stroke="#fff3a8" stroke-width="1.5"/>
+  <path d="M-6-10C-25-6-30-29-42-23C-48-20-36-13-44-6C-50-1-66 2-75 10C-80 15-76 22-69 21L-35 14C-32 21-29 25-23 24C-18 23-16 12-6 12Z" fill="url(#bone)"/>
+  <path d="M-69 16L-44 8Q-30 1-30-10M-39-16Q-31-5-24-6M-30 12Q-22 2-17 3" stroke="#d7bd8c"/>
+  <path d="M-7-13C-4-17 5-12 21-13Q39-13 48-17Q54-18 52-10C49 0 50 6 53 12C55 17 50 18 46 18Q21 22-6 17C-14 16-8 11-9 6C-10-4-15-10-7-13Z" fill="url(#bone)"/>
+  <path d="M-5-9Q14-4 46-11M-4 12Q22 17 47 12" stroke="#dbbf8a"/>
+  <path d="M-3-4L-1 5M2-3L3 2M44-6L43 3M47-4L47 7" stroke="#c8a36b" stroke-width="1.1"/>
+  <path d="M-17-7Q-20-12-26-10L-41-2C-51 6-45 14-37 11L-21 4Q-13 2-17-7Z" fill="url(#bone)"/>
+  <path d="M-39 6L-26-2" stroke="#dcc191"/>
+ </g>
+</defs>
+<circle cx="112" cy="110" r="90" fill="#ffeaac" opacity=".42"/>
+<path d="M30 74C62 2 158-3 199 56M202 151Q183 201 119 208" stroke="#d5ae5f" stroke-dasharray="2 6" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M83 8C110 61 117 107 86 209" stroke="#fac558" stroke-width="8" opacity=".8"/>
+<use href="#level" transform="translate(117 25) rotate(-10) scale(.82 .83)"/>
+<use href="#level" transform="translate(126 60) rotate(-5) scale(.91 .91)"/>
+<use href="#level" transform="translate(129 98) rotate(1) scale(.99 .95)"/>
+<use href="#level" transform="translate(126 139) rotate(8) scale(1.03 1)"/>
+<use href="#level" transform="translate(116 182) rotate(16) scale(1.06 1.03)"/>
+</svg>
