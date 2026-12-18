@@ -127,3 +127,5 @@ iframe{width:100%;height:100%;display:block;border:0}
 @media(max-height:490px) and (orientation:landscape){.toolbar{height:36px}.toolbar strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+.growth.large{min-height:0}.growth.large .panel-head{min-height:57px;margin-bottom:5px}.growth.large .panel-head img{height:98%;width:45%;object-fit:contain;object-position:right center}.growth.large h2{font-size:clamp(28px,2.55vw,46px)}.growth.large nav a{min-height:34px;padding-block:7px}.filtering .growth.large .panel-head img{height:98%}
