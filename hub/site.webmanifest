@@ -1,0 +1,25 @@
+{
+  "id": "/hub/",
+  "lang": "ko",
+  "name": "바로서구병원 환자 설명 자료",
+  "short_name": "환자설명",
+  "start_url": "/hub/",
+  "scope": "/hub/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [
+    {
+      "src": "assets/icons/patient-guide-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/patient-guide-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
