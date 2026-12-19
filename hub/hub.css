@@ -34,7 +34,7 @@ kbd{font:15px/22px system-ui;text-align:center;width:23px;border:1px solid #ded8
 .panel{--accent:var(--gold);--wash:#fff4d9;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;border-radius:clamp(22px,2.1vw,36px);border:1px solid #eae4da;background:#fffefb;transition:box-shadow .28s,border-color .28s,transform .28s;overflow:hidden}
 .spine{--items:3;grid-area:1/1/2/2}
 .shoulder{--accent:#4a6489;--wash:#eaf0fa;--items:1;grid-area:2/1/3/2}
-.knee{--accent:#406e61;--wash:#e8f3ec;grid-area:1/2/3/3}
+.knee{--accent:#406e61;--wash:#e8f3ec;--items:5;grid-area:1/2/3/3}
 .foot{--accent:#985d36;--wash:#f9e9dc;--items:3;grid-area:1/3/2/4}
 .growth{--accent:#56743d;--wash:#edf1db;grid-area:2/3/3/4}
 .large{padding:0 var(--pad) calc(.58 * var(--pad))}
@@ -44,7 +44,7 @@ kbd{font:15px/22px system-ui;text-align:center;width:23px;border:1px solid #ded8
 h2{font-size:clamp(36px,3.1vw,54px)}
 .panel img{position:absolute;object-fit:contain;transition:transform .52s cubic-bezier(.2,.7,.21,1);pointer-events:none}
 .panel-head img{width:57%;height:90%;right:-3%;top:5%}
-.large nav{height:calc(var(--row) * 4);display:flex;flex-direction:column}
+.large nav{height:calc(var(--row) * var(--items,2));display:flex;flex-direction:column}
 nav a{gap:6px;position:relative;flex:1;min-height:48px;font-size:clamp(19px,1.49vw,26px);font-weight:700;line-height:1.28;transition:color .18s}
 nav a:not([hidden])~a{border-top:1px solid var(--rule)}
 nav a::before{content:"";position:absolute;inset:4px -12px;border-radius:12px;background:var(--wash);opacity:0;z-index:-1;transition:opacity .2s}
@@ -55,7 +55,7 @@ small{font-size:.72em;color:var(--muted);margin-left:.23em;letter-spacing:.01em}
 .compact .panel-head img{right:0;top:4%;width:46%;height:92%;object-position:right center}
 .compact .caption{margin-bottom:5px;letter-spacing:.13em}
 .compact h2{font-size:clamp(27px,min(2.55vw,4.3svh),46px)}
-.compact nav{height:calc(var(--row) * var(--items,2));flex:none}
+.compact nav{flex:none}
 .compact nav a{flex:1 0 auto}
 .compact nav small{white-space:nowrap}
 footer{padding:clamp(16px,2.9vh,32px) 3px 0;color:var(--muted);font-size:16px}
