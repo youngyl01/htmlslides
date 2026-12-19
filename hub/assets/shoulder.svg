@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="bone"><stop stop-color="#e1ceae"/><stop offset=".22" stop-color="#fff9e8"/><stop offset=".62" stop-color="#fffdf6"/><stop offset="1" stop-color="#d9c5a7"/></linearGradient>
+ <linearGradient id="blade" x1=".8" y1=".02" x2=".25" y2=".95"><stop stop-color="#d7c29d"/><stop offset=".26" stop-color="#fff5db"/><stop offset=".69" stop-color="#fffdf8"/><stop offset="1" stop-color="#d8c3a0"/></linearGradient>
+ <linearGradient id="tendon" x1="0" y1="0" x2=".8" y2=".75"><stop stop-color="#d8e4f5"/><stop offset=".53" stop-color="#a3bad6"/><stop offset="1" stop-color="#6c89ae"/></linearGradient>
+ <linearGradient id="end" x2="0" y2="1"><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="fade"><rect width="228" height="220" fill="url(#end)"/></mask>
+</defs>
+<circle cx="115" cy="111" r="89" fill="#dce6f4" opacity=".75"/>
+<path d="M23 86Q36 34 83 21M130 15Q206 27 211 106M31 158Q59 201 106 207" stroke="#849dbd" stroke-dasharray="2 6" stroke-width="1.6"/>
+<g stroke="#897352" stroke-width="1.7" mask="url(#fade)">
+ <path d="M23 70C24 59 42 56 59 63L80 68Q86 72 98 67C107 64 109 70 110 78L109 111Q96 118 85 139L62 185Q57 194 50 188C39 176 34 139 29 115Z" fill="url(#blade)"/>
+ <path d="M35 87Q62 84 85 96M39 98Q63 96 86 102M44 116Q59 109 79 110M51 170Q65 123 96 109M31 77Q54 68 75 79" stroke="#ceb997" stroke-width="1.4"/>
+ <path d="M105 78C109 85 109 98 106 106C102 114 104 119 111 117Q118 116 122 108L116 78Q109 71 105 78Z" fill="#d5e3f1" stroke="#7590ae"/>
+ <path d="M158 223L151 160C149 141 143 131 132 125C116 117 109 106 112 90C115 73 129 62 147 63Q164 63 174 76C184 72 192 78 194 89Q197 104 190 117C182 134 184 149 187 165L198 220" fill="url(#bone)"/>
+ <path d="M113 97Q116 72 140 68Q157 64 171 78M132 123Q154 129 169 108M175 84Q184 91 178 111M167 117Q157 130 161 152L169 200M183 105Q175 132 181 162M177 89Q170 94 173 99M183 88L188 94" stroke="#c6ac87" stroke-width="1.5"/>
+ <path d="M39 70C64 74 81 77 106 65Q134 50 154 56Q173 61 185 75Q188 80 182 81L169 82Q154 62 132 69C111 76 98 86 83 85Z" fill="url(#tendon)" stroke="#57769b"/>
+ <path d="M89 79Q120 62 144 62Q162 63 172 74M111 72Q131 61 147 65" stroke="#edf4fb" stroke-width="1.4"/>
+ <path d="M25 67C56 64 82 61 105 48Q126 36 147 38Q164 39 178 47C185 51 182 59 174 59C150 55 134 54 114 62Q91 73 82 81C77 86 62 77 25 73Q20 71 25 67Z" fill="url(#blade)"/>
+ <path d="M39 69Q84 68 111 53M135 46Q155 44 169 50" stroke="#bfaa88" stroke-width="1.4"/>
+ <path d="M13 30C38 24 56 38 78 38C90 38 103 32 113 33Q123 35 119 48C117 55 109 50 98 51Q61 60 35 47Q24 42 14 44Q6 39 13 30Z" fill="url(#bone)"/>
+ <path d="M19 34Q31 32 50 39M63 47Q84 51 106 44" stroke="#c8b38e" stroke-width="1.4"/>
+</g>
+</svg>
