@@ -26,6 +26,8 @@
  }
  function go(n,write=true){
    if(n<0||n>=slides.length||n===current)return;
+   slides[current]?.querySelector('video')?.pause();
+   slides[current]?.querySelector('.u3-screen.expanded .u3-full')?.click();
    if(photo.open)photo.close();
    if(chartDlg.open)chartDlg.close();
    if(menu.open)menu.close();
@@ -181,7 +183,7 @@
  function graphReady(){stageBtns.forEach(b=>b.hidden=!window.Chart)}
  document.addEventListener('DOMContentLoaded',graphReady);
  document.addEventListener('keydown',e=>{
-   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||menu.open)return;
+   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||menu.open||e.target.closest('input,video')||document.fullscreenElement?.matches('.u3-screen')||slides[current]?.querySelector('.u3-screen.expanded'))return;
    if(photo.open||chartDlg.open){
      if(photo.open&&group.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowLeft'?-1:1)}
      return;
@@ -196,7 +198,7 @@
  });
  deck.addEventListener('pointerdown',e=>{
    stopClick=false;
-   drag=e.isPrimary&&e.button===0&&!e.target.closest('nav,a')?{x:e.clientX,y:e.clientY,id:e.pointerId}:null;
+   drag=e.isPrimary&&e.button===0&&!e.target.closest('nav,a,.u3-player')?{x:e.clientX,y:e.clientY,id:e.pointerId}:null;
  });
  deck.addEventListener('pointercancel',()=>{drag=null});
  deck.addEventListener('pointerup',e=>{
@@ -209,7 +211,7 @@
  });
  deck.addEventListener('click',e=>{
    if(stopClick&&e.detail){e.stopPropagation();e.preventDefault();stopClick=false;return}
-   if(e.target.closest('button,nav,a')||getSelection().toString()||e.detail!==1)return;
+   if(e.target.closest('button,nav,a,.u3-player')||getSelection().toString()||e.detail!==1)return;
    if(e.target.closest('.slide'))e.clientX<innerWidth*.20?prev():next();
  },true);
  go(hashIndex(),false);syncFull();graphReady();
