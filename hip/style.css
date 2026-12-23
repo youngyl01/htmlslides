@@ -77,3 +77,5 @@ button.pairView:hover:enabled{transform:none}
 .pairNotes{grid-template-columns:1fr;gap:3cqw}.pairNotes .block+.block{border:0;border-top:1px solid var(--edge);padding:3cqw .8cqw}
 .pairNotes h2{font-size:5cqw}.pairNotes p{font-size:4.4cqw;margin-top:1.4cqw}
 }
+
+.wide .radiograph:after{right:auto;left:1em;bottom:1.4em}.wide .radiograph:hover img{transform:none}
