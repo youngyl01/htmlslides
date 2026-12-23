@@ -60,7 +60,8 @@ function go(n,push=true){
   $('#enlarge').onclick=view.onclick=()=>modal('<div class="pairView '+(view.classList.contains('plain')?'plain':'')+'">'+frame+'</div>','zoom pairZoom');
  };
  }else if(v==='wide'){
- content='<div class="wide">'+photo(p)+'<div class="text">'+[l1,l2,foot].map(block).join('')+'</div></div>';note='';
+ content='<div class="wide">'+photo(p)+'<div class="text">'+l1.map(block).join('')+'</div></div>';
+ note='<div class="note"><b>'+l2+'</b><span>'+foot+'</span></div>';
  }else if(v==='op'){
  content='<div class="body op"><div class="visual">'+panel(title)+'<div class="playrow"><button id="play" class="gold">재생</button><input id="time" aria-label="수술 진행" type="range" min="0" max="5" step=".005" value="0"><button id="speed" aria-label="재생 속도">1×</button><button id="start">처음</button></div></div><div class="steps">'+steps[p].map(([h],i)=>'<button data-step="'+i+'"><b>'+(i+1)+'</b>'+h+'</button>').join('')+'<p aria-live="polite"></p></div></div><div class="under"><span>수술 원리를 보여 주는 모형입니다. 기구의 색과 크기는 실제와 다를 수 있습니다.</span><div><button id="solid" class="on">뼈 내부 보기</button>'+jump(hashes.surgery,'수술 비교','')+'</div></div>';
  after=()=>operation(p);
