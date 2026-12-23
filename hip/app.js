@@ -3,7 +3,20 @@ const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAl
 const hashes={tha:35,bipolar:38,tfna:41,avn:5,oa:11,fai:15,gtps:18,fracture:25,surgery:33,care:43};
 const num=n=>String(n).padStart(2,'0'),key=n=>Object.keys(hashes).find(k=>hashes[k]===n)||String(n);
 let page=0,dispose=()=>{},tick=0,chart=null,modelReady=false,resizeJob;
-const models=fetch('anatomy.bin').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>{HipModel.read(b);modelReady=true;return true}).catch(()=>false);
+const models=(async()=>{
+ for(let n=0;n<3;n++){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const r=await fetch(n?'anatomy.bin?retry='+n:'anatomy.bin',{signal:controller.signal,cache:n?'reload':'default'});
+   if(!r.ok)throw Error('Model unavailable');
+   const b=await r.arrayBuffer();
+   if(b.byteLength!==1399402)throw Error('Incomplete model');
+   HipModel.read(b);modelReady=true;return true;
+  }catch(e){if(n<2)await new Promise(resolve=>setTimeout(resolve,500+700*n))}
+  finally{clearTimeout(timeout)}
+ }
+ return false;
+})();
 const links={34:'전치환술',35:'THA 3D',37:'반치환술',38:'Bipolar 3D',40:'TFNA 고정술',41:'TFNA 3D',43:'수술 후 관리'};
 $('nav').innerHTML=chapters.map((c,i)=>'<button data-go="'+starts[i]+'">'+c+'</button>').join('');
 const jump=(n,label,cls='gold')=>'<button class="'+cls+'" data-go="'+n+'">'+(label||links[n])+' <span aria-hidden="true">→</span></button>';
@@ -78,7 +91,8 @@ function go(n,push=true){
  HipModel.draw(ctx,w,h,scene);
  }
  function update(time,fast=false){if(time!==undefined)t=time;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>paint(fast))}
- models.then(ok=>{if(turn!==tick)return;if(!ok){box.innerHTML='<button onclick="location.reload()">모형 다시 불러오기</button>';return}ready=true;paint()});
+ if(!modelReady)box.insertAdjacentHTML('beforeend','<span class="loading">3D 모형을 불러오고 있습니다</span>');
+ models.then(ok=>{if(turn!==tick)return;box.querySelector('.loading')?.remove();if(!ok){box.innerHTML='<button onclick="location.reload()">모형 다시 불러오기</button>';return}ready=true;paint()});
  let ro=new ResizeObserver(()=>update());ro.observe(box);
  let prev=dispose;dispose=()=>{prev();ro.disconnect();cancelAnimationFrame(raf)};
  if(interactive){
@@ -101,7 +115,7 @@ function go(n,push=true){
  function stop(){playing=false;cancelAnimationFrame(frame);show(t)}
  function run(now){
  if(turn!==tick||!playing)return;
- let dt=Math.min(100,now-lastTime);lastTime=now;
+ let dt=Math.min(240,now-lastTime);lastTime=now;
  if(!document.hidden&&modelReady&&!dlg.open)show(t+dt*speed/3550);
  if(t>=5)stop();else frame=requestAnimationFrame(run)
  }
@@ -138,5 +152,8 @@ document.addEventListener('keydown',e=>{
 });
 let touch;main.addEventListener('touchstart',e=>{touch=e.target.closest('canvas,input,button')?null:e.touches[0]},{passive:true});
 main.addEventListener('touchend',e=>{if(!touch)return;let x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(x)>65&&Math.abs(x)>Math.abs(y)*1.6)go(page+(x<0?1:-1));touch=null},{passive:true});
+window.addEventListener('resize',()=>{
+ clearTimeout(resizeJob);resizeJob=setTimeout(()=>{const b=$('nav .on');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-b.parentNode.offsetWidth/2+b.offsetWidth/2},120);
+});
 function route(){let h=location.hash.slice(1);go(hashes[h]||parseInt(h)||1,false)}
 window.addEventListener('hashchange',route);route();

@@ -85,11 +85,11 @@ function scene(kind,t=0,opt={}){
  if(kind==='tha'||kind==='bipolar'){
  const tha=kind==='tha',cut=at(.24,.7),swing=at(tha?.14:.93,.75),reduction=at(4.08,.77),shift=scale([-77,-44,25],swing*(1-reduction)),neck=[-37,-41,-10],cup=[-50,-48,21];
  S.cx=-23*swing*(1-reduction);S.cy=-12-24*at(1.95)+19*at(3.15)-26*at(4.35,.65);S.span=171+100*at(1.7)-95*at(3.2)+67*at(4.4,.6);
- S.yaw=-.25-.39*at(.05)+.54*at(1.9)-.35*at(3)+.63*at(4.35,.65);
+ S.yaw=-.25-.32*at(.05)+.54*at(1.9)-.35*at(3)+.63*at(4.35,.65);
  pelvis();
  let shaft=tha?shift:plus(shift,scale([-11,7,3],1-swing));
  add('neckD',0,shaft,false,0,0,tha||t>1?'':'neck');
- if(t<1.02)add('neckP',tha?10:0,plus(tha?shift:zero,scale([-28,112,138],cut)),false,0,0,tha||t>1?'':'neck');
+ if(t<.94)add('neckP',tha?10:0,plus(tha?shift:zero,scale([-132,148,44],cut)),false,0,0,tha||t>1?'':'neck');
  if(tha&&t>=1){
  add('cup',6,scale(cup,1-at(1,.54)),true);
  if(t>=1.53)add('liner',8,scale(cup,1-at(1.53,.46)),true);

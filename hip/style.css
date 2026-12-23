@@ -56,3 +56,5 @@ article{padding:6cqw 5cqw 5cqw;gap:4.5cqw;height:auto;min-height:inherit;overflo
 }
 @media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}.cover .hero{z-index:0}.cover>*:not(.hero){position:relative}}
 .cover{isolation:isolate}.logo:focus{outline-offset:3px}.steps button:hover:enabled{background:#fff1be}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(14px,1.45cqw,24px);color:#777066}
+.bar,main,footer{max-width:calc(100% - 16px)}
