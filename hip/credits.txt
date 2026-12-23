@@ -1,0 +1,27 @@
+고관절 진료 안내 / 바로서구병원
+https://github.com/youngyl01/htmlslides/tree/main/hip
+
+3D anatomy and viewer (anatomy.bin, model.js, app.js)
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Z-Anatomy – The libre 3D atlas of anatomy – CC BY-SA 4.0
+Human model by Kousaku Okubo and Gauthier Kervyn
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+2023 Startup.blend from the 2024 Blender archive
+BodyParts3D – The Database Center for Life Science – CC BY-SA 2.1 Japan
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+Changes: selected right proximal femur, pelvis, muscle, bursa and vessel
+meshes, reoriented, trimmed, smoothed, sectioned and quantized for web.
+Educational implant illustrations and animated stages are schematic.
+No patient-specific geometry or manufacturer CAD was used.
+The ShareAlike grant covers the 3D adaptation and viewer, not separate
+clinical images, hospital marks or third-party content.
+
+진료 영상과 재활 지침: 제공된 Hip.pptx. 수술 후 6주 제한은 해당 지침을 받은 환자에게만 적용.
+X-ray 비교 자료: Hip.pptx 2쪽, 14쪽 (Key Clinical Skills, Monday Mover).
+표지 및 일상생활 삽화: 생성형 AI로 제작.
+Freesentation © 2024 PT& – SIL OFL 1.1 (font-license.txt)
+Chart.js © 2014-2024 Chart.js Contributors – MIT (chart-license.txt)
