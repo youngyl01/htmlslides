@@ -34,7 +34,11 @@ kbd{font:15px/22px system-ui;text-align:center;width:23px;border:1px solid #ded8
 .panel{--accent:var(--gold);--wash:#fff4d9;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;border-radius:clamp(22px,2.1vw,36px);border:1px solid #eae4da;background:#fffefb;transition:box-shadow .28s,border-color .28s,transform .28s;overflow:hidden}
 .spine{--items:4;grid-area:1/1/2/2}
 .shoulder{--accent:#4a6489;--wash:#eaf0fa;--items:1;grid-area:2/1/3/2}
-.knee{--accent:#406e61;--wash:#e8f3ec;--items:5;grid-area:1/2/3/3}
+.knee{--accent:#406e61;--wash:#e8f3ec;--items:5;grid-area:1/2/2/3}
+.hip{--accent:#95631b;--wash:#fdf1d9;--items:1;grid-area:2/2/3/3}
+@media(min-width:1001px){
+ #home:not(.filtering) .grid{--row:clamp(48px,calc((var(--h) - var(--gap) - 184px)/8),87px)}
+}
 .foot{--accent:#985d36;--wash:#f9e9dc;--items:3;grid-area:1/3/2/4}
 .growth{--accent:#56743d;--wash:#edf1db;grid-area:2/3/3/4}
 .large{padding:0 var(--pad) calc(.58 * var(--pad))}
@@ -98,15 +102,13 @@ iframe{width:100%;height:100%;display:block;border:0}
 }
 @media(min-width:681px) and (max-width:1000px){
  #home{padding-block:20px 12px}.intro{margin:24px 0}
- #home:not(.filtering) .growth{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-bottom:0;column-gap:calc(var(--gap) + 2 * var(--pad))}
- #home:not(.filtering) .growth .panel-head{border:0;min-height:100%}
- #home:not(.filtering) .growth nav{height:calc(var(--row)*var(--items,2))}
+ .growth{grid-area:2/2}.hip{grid-area:3/2}
 }
 @media(max-width:1000px){
  :root{--row:clamp(48px,5.1svh,73px);--pad:clamp(18px,2.8vw,30px)}
  #home{width:93%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}
- .spine{grid-area:1/1}.knee{grid-area:1/2}.foot{grid-area:2/1}.shoulder{grid-area:2/2}
+ .spine{grid-area:1/1}.knee{grid-area:1/2}.foot{grid-area:2/1}.shoulder{grid-area:3/1}
  .panel-head,.compact .panel-head{min-height:clamp(85px,11svh,150px)}
  .panel-head img{right:0;width:46%;object-position:right center}
  .filtering .large{width:calc((100% - var(--gap))/2)}
