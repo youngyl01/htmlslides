@@ -1,0 +1,20 @@
+바로서구병원 | 무릎 인공관절 수술 모형
+https://github.com/youngyl01/htmlslides/tree/main/hub/assets
+
+Knee meshes and viewer (knee.bin, knee.js)
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Z-Anatomy – The libre 3D atlas of anatomy – CC BY-SA 4.0
+Human model by Kousaku Okubo and Gauthier Kervyn
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+Z-Anatomy.zip, Startup.blend (2023)
+BodyParts3D – The Database Center for Life Science – CC BY-SA 2.1 Japan
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+Adaptations: right femur, tibia, fibula, cruciate ligaments and lateral meniscus
+reoriented, cropped, reshaped, sectioned and simplified for real-time display.
+Renderer adapted from the Baro Seogu hip viewer (hip/model.js, CC BY-SA 4.0).
+Cartilage, wear regions, implants and motion are schematic teaching models.
+The license applies to the knee meshes and viewer, not hospital marks or logos.
