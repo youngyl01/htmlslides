@@ -185,7 +185,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active?.el.classLis
 window.addEventListener('beforeprint',()=>{if(ready)players.forEach(p=>{let c=p.el.querySelector('canvas');c.width=920;c.height=700;draw(c.getContext('2d'),920,700,scene(p.el.dataset.knee,5,0,0,false))})});window.addEventListener('afterprint',()=>active?.paint());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.run(false)});
 document.querySelector('#menu').addEventListener('click',()=>active?.run(false));
-fetch('../assets/knee.bin?v=anatomy2').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
+fetch('../assets/knee.bin?v=anatomy3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
  read(buf);ready=true;players.forEach(p=>p.el.querySelector('.loading').remove());active?.start()
 }).catch(()=>document.querySelectorAll('.loading').forEach(b=>b.textContent='모형을 불러오지 못했습니다. 새로고침해 주세요.'));
 })();
