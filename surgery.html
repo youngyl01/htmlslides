@@ -1,0 +1,17 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>바로서구병원 · 3D 수술 과정</title>
+<style>
+@font-face{font-family:F;src:url(Freesentation-700.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#302d27;font:clamp(15px,1.45vw,29px) F,sans-serif;display:grid;grid-template-columns:58% 42%;height:100dvh;overflow:hidden;word-break:keep-all}
+#stage{position:relative;background:radial-gradient(ellipse at 46% 40%,#3d4b52,#192229 80%);min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+main{padding:7vh 4vw 4vh;display:flex;flex-direction:column;justify-content:center;gap:2.6vh;overflow:auto}
+button{font:inherit;cursor:pointer;border:none;border-radius:2em;color:inherit;background:none;padding:.56em .9em;transition:.18s}button:hover{background:#eddfbe}#exit{position:absolute;right:2vw;top:2vh;background:#eae4d6;font-size:.84em;z-index:3}
+h1,h2,p{margin:0}h1{font-size:1.9em;letter-spacing:-.045em}h2{font-size:1.5em;letter-spacing:-.04em}p{line-height:1.5;color:#625d54;min-height:4.5em}small{color:#93670a;letter-spacing:.1em}
+nav{display:flex;gap:.35em}nav button{flex:1;padding:.6em 0;background:#ede7da;font-size:.84em}nav .on,#play{background:#302e28;color:#ffdd80}input{accent-color:#a47a23;width:100%;cursor:pointer}
+#hint,#brand{position:absolute;left:4%;color:#e3dcd0;font-size:.76em;pointer-events:none}#hint{bottom:3%}#brand{top:3%;color:#ffe09c;letter-spacing:.08em}#bar{display:flex;align-items:center;gap:.6em;font-size:.9em}#tm{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1){body{grid-template-columns:100%;grid-template-rows:53% 47%;font-size:clamp(14px,3.9vw,21px)}main{padding:2vh 6vw;gap:1.3vh}h1{font-size:1.45em}h2{font-size:1.22em}small{display:none}p{min-height:3em}#exit{top:1vh}}
+@media(max-height:550px){body{font-size:13px}main{gap:2vh;padding:8vh 3vw 2vh}small{display:none}h1{font-size:1.5em}h2{font-size:1.24em}#exit{padding:.4em .8em}}
+</style>
+<button id=exit>닫기 ✕</button><div id=stage><div id=brand>바로서구병원　/　3D 수술 모식도</div><div id=hint>드래그하여 회전</div></div>
+<main><small id=sub></small><h1></h1><nav></nav><h2></h2><p></p><input aria-label="영상 위치" type=range min=0 max=2400 value=0><div id=bar><button id=play>Ⅱ 일시정지</button><button id=reset>↺ 처음부터</button><span id=tm></span></div></main>
+<script>document.querySelector('#exit').onclick=()=>parent.postMessage('end3d',location.origin);onkeydown=e=>{if(e.key==='Escape')document.querySelector('#exit').click()}</script>
+<script src="three.js"></script><script src="motion.js"></script></html>
