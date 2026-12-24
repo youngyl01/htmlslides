@@ -7,6 +7,7 @@ button.op3d,.controls button.op3d{border:0;background:#302e29;color:#ffe099;font
 button.op3d:hover,.controls button.op3d:hover{background:#72551c;transform:translateY(-2px)}
 @media(max-width:760px) and (orientation:portrait){button.op3d{position:static;margin-top:12px}}
 @media(max-width:650px){.controls button.op3d{padding:.65em}.controls button.op3d span{display:none}}
+@media(max-aspect-ratio:11/10){#surgery button.op3d{position:static;margin-top:12px}}
 @media print{button.op3d{display:none}}
 `;document.head.append(css);
 function add(host){
@@ -18,5 +19,5 @@ b.onclick=e=>{
  function close(ev){if(ev.source===f.contentWindow&&ev.data==='end3d'){f.remove();removeEventListener('message',close);b.focus({preventScroll:true})}}
  addEventListener('message',close);document.body.append(f);f.focus()
 }}
-if(acl)add();else document.querySelectorAll(op==='rc'?'#method header,#repair header':'#operation header').forEach(add)
+if(acl)add();else document.querySelectorAll(op==='mbo'?'#surgery header':op==='rc'?'#method header,#repair header':'#operation header').forEach(add)
 })();

@@ -1,5 +1,11 @@
 (()=>{
 const $=s=>document.querySelector(s), op=location.search.slice(1), data={
+mbo:['ARTHROSCOPIC MBO   /   ATFL','관절경 발목 인대 봉합술',
+['관절경','관절경으로 손상 부위를 봅니다','발목 앞쪽의 작은 구멍으로 카메라를 넣습니다. 관절 연골과 바깥 복사뼈에서 떨어진 전거비인대를 살펴봅니다.'],
+['앵커','인대가 붙던 자리에 앵커를 심습니다','다른 구멍으로 기구를 넣어 바깥 복사뼈에 실이 달린 작은 고정 장치(앵커)를 심습니다.'],
+['실 통과','인대에 봉합실을 통과시킵니다','관절경으로 보면서 봉합 기구로 남아 있는 전거비인대와 주변 관절막에 실을 겁니다.'],
+['봉합','인대를 뼈에 밀착시킵니다','실을 당겨 늘어진 인대를 원래 붙어 있던 자리에 모아 묶습니다. 발목 바깥쪽을 지지하도록 인대를 팽팽하게 잡아 줍니다.']],
+
 acl:['ACL   /   TIGHT LOOP + POST SCREW','전방십자인대 재건술',
 ['뼈 터널','이식건이 지나갈 길을 만듭니다','허벅지뼈와 정강이뼈에 터널을 만듭니다. 뼈 안을 볼 수 있도록 반투명하게 표시했습니다.'],
 ['버튼','허벅지뼈 바깥에 버튼을 겁니다','Tight Loop의 버튼을 터널 밖으로 통과시킨 뒤 돌려서 뼈 표면에 밀착시킵니다.'],
@@ -146,6 +152,81 @@ if(op==='rc'){
  },thread)}
  }
 }
+let drawScope;
+if(op==='mbo'){
+ $('#hint').style.cssText+=';background:#192229cc;padding:.4em .8em;border-radius:2em';height=101;focus.set(3,-6,8);
+ const cartilage=0xb2ced0;
+ // Lateral ankle. X anterior, Y proximal, Z lateral.
+ loft([[8,0,17,15,-5],[10,0,21,17,-5],[16,-1,20,16,-5],[26,-1,15,13,-5],[44,-2,12,11,-5],[90,-4,11,10,-5]],root,ivory,(p,a,u)=>{p.y-=13*Math.pow(Math.max(0,-Math.sin(a)),8)*Math.exp(-u*10)});
+ ball(cartilage,V(0,8,-4),[18,1.2,14]);
+ const fib=loft([[-13,-9,1,1,19],[-11,-8,5,5,19],[-6,-7,8,7,19],[1,-7,8.8,8,19],[10,-8,8,7,18],[24,-9,5.6,5,17],[48,-9,5,4.8,16],[82,-9,5.6,5,15]]);
+ loft([[-20,0,12,11,-2],[-16,0,18,15,-2],[-9,1,20,16,-2],[-3,1,18,15,-2],[3,0,15,13,-2],[5,0,10,10,-2]]);
+ ball(cartilage,V(0,2,-2),[16,3.6,13.2]);
+ let neck=ball(ivory,V(17,-11,-3),[15,9,14]);neck.rotation.z=-.25;
+ ball(cartilage,V(28,-14,-4),[5,7.6,12]);
+ loft([[-44,-19,10,10,1],[-41,-16,15,12,1],[-36,-7,26,15,1],[-28,-5,27,15,1],[-23,-7,23,13,1],[-21,-12,16,12,1],[-17,-22,8,10,2],[-13,-25,4,6,2]]);
+ ball(cartilage,V(-4,-20,1),[12,1.85,11]);
+ ball(ivory,V(31,-28,3),[12,9,12]);ball(ivory,V(41,-15,-5),[7.8,9,16]);
+ for(let i=0;i<4;i++)cord(0xceb198,1.06,[V(-9+i,-10,21),V(-12+i,-17,19),V(-18+i,-29,15)]);
+ const A=V(.65,-4.7,22),B=V(-11,1.5,18),axis=A.clone().sub(B).normalize();
+ const anchor=screw(A,B,1.37,7.4,10.4);
+ const shaft=group();rod(steel,V(),V(0,75,0),1.19,shaft);rod(0x345763,V(0,5,0),V(0,7,0),1.27,shaft);
+ const scope=group();rod(steel,V(),V(0,78,0),1.92,scope);rod(0x183944,V(0,-.2,0),V(0,.5,0),1.99,scope);rod(blue,V(0,5,0),V(0,6,0),2,scope);
+ const lens=V(18,3.3,9),back=V(1,.08,-.59).normalize();
+ scope.quaternion.setFromUnitVectors(Y,back);shaft.quaternion.setFromUnitVectors(Y,axis);
+ const pass=group();rod(steel,V(),V(0,70,0),.85,pass);rod(0x1b505b,V(0,4,0),V(0,6,0),.9,pass);
+ cord(steel,.38,[V(0,0,0),V(0,-1.9,.3),V(0,-3.8,-.4),V(0,-4,-2)],pass);
+ const pull=()=>S(18,21.4);
+ function band(u,w){
+  let q=pull(),h=Math.sin(u*Math.PI),fray=(1-u)**6*(1-q);
+  return V(9+(19-9)*u-8.35*q*(1-u)+fray*.82*Math.sin(w*2.8),
+   -6.7-2.1*u+q*2*(1-u)+w*(.84+.22*u)-h*2.3*(1-q),
+   20.6-10*u+1.5*q*(1-u)+h*(2+2*(1-q))+.22*w+fray*.55*Math.cos(w*3.2))
+ }
+ for(let j=-8;j<=8;j++){
+  const w=j*.48;
+  cord(j%3?0xe49171:0xf7bd91,.48,()=>Array.from({length:12},(_,i)=>band(i/11,w)));
+  cord(0xbc6152,.5,()=>Array.from({length:12},(_,i)=>band(i/11,w).add(V(0,0,-.68))));
+ }
+ const stitch=group(),knot=group();
+ const knotPos=V(1.95,-4.95,24.2);
+ const portal=V(39,10,31);
+ const guide=(j)=>mix(portal.clone().add(V(0,j*2,0)),band(.23,j*1.82).add(V(0,0,-1.5)),S(12,14.6));
+ for(let j of [-1,1]){
+  cord(blue,.33,()=>{
+   let p=band(.23,j*1.82),k=pull(),q=S(14.6,15.4);
+   let through=guide(j),top=mix(through,p.clone().add(V(0,0,1.15)),q);
+   let tip=mix(top,portal.clone().add(V(0,j*1.2,0)),S(15.4,17.8));
+   tip.lerp(knotPos.clone().add(V(0,j*.45,0)),k);
+   const start=anchor.position.clone().add(V(0,j*.55,0));
+   return [start,mix(start,through,.46).add(V(0,-.8*(1-k),-.6)),through,top.clone().add(V(0,0,.05)),mix(top,tip,.54).add(V(0,j*.32,.7*q)),tip.clone().add(V(0,0,.12))]
+  },stitch);
+
+ }
+ for(let j=0;j<3;j++){let m=mesh(new T.TorusGeometry(.77,.37,10,26),blue,knot);m.rotation.set(1,j*.8,.45);m.position.y=j*.33}
+ const rim=document.createElement('div'),view=document.createElement('canvas'),ctx=view.getContext('2d'),lensCam=new T.PerspectiveCamera(45,1,.25,90);
+ rim.style.cssText='position:absolute;right:3%;bottom:3%;width:min(39%,31vh);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #e6cca1;background:#381f1d;box-shadow:0 5px 20px #0005;pointer-events:none';
+ view.width=view.height=540;rim.append(view);let shade=document.createElement('div');shade.style.cssText='position:absolute;inset:0;background:radial-gradient(circle,transparent 44%,#26141159 68%,#140905 73%);display:flex;justify-content:center;align-items:end;color:white;padding-bottom:10%;font-size:.86em;text-shadow:0 1px 4px #000';shade.textContent='관절경 시야';rim.append(shade);stage.append(rim);
+ anim.push(()=>{
+  ax=-.16+.22*S(5,12)-.2*S(17,23);ay=.19+.37*S(1,6)-.46*S(12,17)+.18*S(20,24);
+  scope.position.copy(lens).addScaledVector(back,34*(1-S(0,3))+36*S(22,24));
+  shaft.position.copy(anchor.position).addScaledVector(axis,1+44*(1-S(6,7.4))+44*S(10.4,11.9));shaft.visible=t>=6&&t<12;
+  fade(fib,1-.54*S(6.2,8)+.54*S(10.6,12));
+  pass.visible=t>=12&&t<17.9;let dir=V(.86,.49,.3).normalize();
+  pass.quaternion.setFromUnitVectors(Y,dir);pass.position.copy(band(.23,0)).add(V(0,0,1)).addScaledVector(dir,2+45*(1-S(12,14.4))+50*S(15.4,17.9));
+  stitch.visible=t>=7.4;knot.visible=t>=21;knot.position.copy(knotPos);knot.scale.setScalar(S(21,22));
+  rim.style.opacity=S(1.7,3)*(1-S(22,23.4));
+ });
+ drawScope=()=>{
+  if(t<=1.7||t>=23.4)return;
+  const w=ren.domElement.width,h=ren.domElement.height,n=Math.min(w,h);
+  scope.visible=false;lensCam.position.copy(scope.position);lensCam.lookAt(mix(V(0,4,1),V(4,-5,21),S(2,5)));
+  ren.setViewport(0,0,n/ren.getPixelRatio(),n/ren.getPixelRatio());ren.render(scene,lensCam);
+  ctx.clearRect(0,0,540,540);ctx.drawImage(ren.domElement,0,h-n,n,n,0,0,540,540);
+  ren.setViewport(0,0,w/ren.getPixelRatio(),h/ren.getPixelRatio());scope.visible=true
+ }
+}
+
 let canvas=ren.domElement,drag;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,spin,tilt]};
 canvas.onpointermove=e=>{if(drag){spin=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.009));dirty=true}};
@@ -163,7 +244,7 @@ function frame(now){
  if(playing)t=Math.min(24,t+Math.max(0,now-last)/1000);last=now;if(t===24)playing=false;
  let i=Math.min(3,Math.floor(t/6));if(i!==prev){prev=i;$('h2').textContent=data[i+2][1];$('p').textContent=data[i+2][2];[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i===j))}
  $('#play').textContent=playing?'Ⅱ 일시정지':t===24?'▶ 다시 보기':'▶ 재생';$('input').value=t*100;$('#tm').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:24';
- anim.forEach(f=>f());cam.zoom=op==='rc'?1+.36*S(12,21):op==='mita'?1+.26*S(17,20)-.26*S(22,24):1;cam.updateProjectionMatrix();cam.position.copy(V(0,0,270).applyEuler(new T.Euler(ax+tilt,ay+spin,0,'YXZ'))).add(focus);cam.lookAt(focus);ren.render(scene,cam);dirty=false
+ anim.forEach(f=>f());cam.zoom=op==='mbo'?1+.74*S(4,8)-.64*S(21.5,24):op==='rc'?1+.36*S(12,21):op==='mita'?1+.26*S(17,20)-.26*S(22,24):1;cam.updateProjectionMatrix();cam.position.copy(V(0,0,270).applyEuler(new T.Euler(ax+tilt,ay+spin,0,'YXZ'))).add(focus);cam.lookAt(focus);drawScope?.();ren.render(scene,cam);dirty=false
 }
 requestAnimationFrame(frame)
 })();
